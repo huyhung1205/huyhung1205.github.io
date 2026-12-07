@@ -1,446 +1,298 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Huy Hùng</title>
-    <meta property="og:title" content="Huy Hùng - Full-Stack Developer">
-    <meta property="og:description" content="Lập trình viên Full-Stack Developer">
+    <title>Phan Huy Hùng — AI / ML &amp; Embedded Systems Developer</title>
+    <meta name="description" content="Phan Huy Hùng — Sinh viên năm cuối Công nghệ Thông tin tại Đại học Nha Trang. Nghiên cứu AI/ML, Time-Series Anomaly Detection (SHM) và phát triển hệ thống nhúng IoT.">
+    <meta name="keywords" content="Phan Huy Hùng, huyhung1205, AI, Machine Learning, Deep Learning, Structural Health Monitoring, Embedded Systems, ESP32, IoT, Nha Trang University">
+    <meta name="author" content="Phan Huy Hùng">
+    <link rel="canonical" href="https://huyhung1205.github.io">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://huyhung1205.github.io">
+    <meta property="og:title" content="Phan Huy Hùng — AI / ML & Embedded Systems Developer">
+    <meta property="og:description" content="Sinh viên năm cuối CNTT tại Đại học Nha Trang — Nghiên cứu AI/ML, Time-Series Analysis (SHM) và Hệ thống nhúng IoT.">
     <meta property="og:image" content="image/avata.jpg">
+
     <link rel="icon" href="image/user.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        /* Reset CSS */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-        :root {
-            --primary-blue: #2196f3;
-            --secondary-blue: #1565c0;
-            --accent-blue: #00e5ff;
-            --dark-blue: #0d1333;
-            --light-blue: #e3f2fd;
-            --blue-gradient: linear-gradient(135deg, #1565c0 0%, #2196f3 50%, #00e5ff 100%);
-            --white: #ffffff;
-            --black: #222b45;
-            --gray: #7b8ca7;
-            --shadow: rgba(33, 150, 243, 0.15);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--blue-gradient);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-            pointer-events: none;
-        }
-
-        .main-container {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(24px);
-            border-radius: 28px;
-            padding: 44px 36px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 25px 60px var(--shadow);
-            border: 2px solid var(--primary-blue);
-            position: relative;
-            z-index: 1;
-        }
-
-        .avatar-section {
-            position: relative;
-            margin-bottom: 30px;
-        }
-
-        .avatar-image {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--accent-blue);
-            transition: all 0.3s;
-            box-shadow: 0 8px 32px var(--shadow);
-        }
-
-        .avatar-image:hover {
-            transform: scale(1.07);
-            border-color: var(--primary-blue);
-            box-shadow: 0 12px 40px rgba(33, 150, 243, 0.25);
-        }
-
-        .avatar-section::after {
-            content: '';
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: var(--blue-gradient);
-            z-index: -1;
-            opacity: 0.25;
-            animation: pulse-glow 2s infinite;
-        }
-
-        @keyframes pulse-glow {
-
-            0%,
-            100% {
-                transform: translateX(-50%) scale(1);
-                opacity: 0.25;
-            }
-
-            50% {
-                transform: translateX(-50%) scale(1.12);
-                opacity: 0.4;
-            }
-        }
-
-        .name-title {
-            font-size: 30px;
-            font-weight: 700;
-            color: var(--dark-blue);
-            margin-bottom: 12px;
-            text-shadow: 0 2px 8px var(--shadow);
-            letter-spacing: 1px;
-        }
-
-        .description-text {
-            color: var(--gray);
-            font-size: 17px;
-            line-height: 1.7;
-            margin-bottom: 36px;
-            font-weight: 400;
-        }
-
-        .social-buttons-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .social-button {
-            background: var(--white);
-            border: 2px solid var(--primary-blue);
-            border-radius: 18px;
-            padding: 16px 24px;
-            color: var(--primary-blue);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            font-weight: 500;
-            font-size: 16px;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.07);
-        }
-
-        .social-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(33, 150, 243, 0.18), transparent);
-            transition: left 0.5s;
-        }
-
-        .social-button:hover::before {
-            left: 100%;
-        }
-
-        .social-button:hover {
-            background: var(--primary-blue);
-            color: var(--white);
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.18);
-        }
-
-        .social-button i {
-            font-size: 19px;
-            width: 22px;
-            text-align: center;
-        }
-
-        .phone-button {
-            background: var(--blue-gradient);
-            color: var(--white);
-            border: none;
-        }
-
-        .phone-button:hover {
-            background: linear-gradient(135deg, #1565c0 0%, #2196f3 100%);
-        }
-
-        .facebook-button {
-            border-color: #2196f3;
-            color: #2196f3;
-        }
-
-        .facebook-button:hover {
-            background: #2196f3;
-            color: #fff;
-        }
-
-        .zalo-button {
-            border-color: #00b4f1;
-            color: #00b4f1;
-        }
-
-        .zalo-button:hover {
-            background: #00b4f1;
-            color: #fff;
-        }
-
-        .tiktok-button {
-            border-color: #1565c0;
-            color: #1565c0;
-        }
-
-        .tiktok-button:hover {
-            background: #1565c0;
-            color: #fff;
-        }
-
-        .github-button {
-            border-color: #0d1333;
-            color: #0d1333;
-        }
-
-        .github-button:hover {
-            background: #0d1333;
-            color: #fff;
-        }
-
-        .floating-particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .particle {
-            position: absolute;
-            width: 5px;
-            height: 5px;
-            background: var(--accent-blue);
-            border-radius: 50%;
-            animation: float-up 7s infinite linear;
-        }
-
-        @keyframes float-up {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            90% {
-                opacity: 1;
-            }
-
-            100% {
-                transform: translateY(-100px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 480px) {
-            .main-container {
-                padding: 30px 12px;
-                margin: 10px;
-            }
-
-            .avatar-image {
-                width: 90px;
-                height: 90px;
-            }
-
-            .avatar-section::after {
-                width: 110px;
-                height: 110px;
-            }
-
-            .name-title {
-                font-size: 22px;
-            }
-
-            .description-text {
-                font-size: 14px;
-            }
-
-            .social-button {
-                padding: 13px 10px;
-                font-size: 15px;
-            }
-
-            .social-button i {
-                font-size: 16px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .main-container {
-                padding: 18px 5px;
-            }
-
-            .avatar-image {
-                width: 70px;
-                height: 70px;
-            }
-
-            .avatar-section::after {
-                width: 85px;
-                height: 85px;
-            }
-
-            .name-title {
-                font-size: 18px;
-            }
-
-            .social-button {
-                padding: 10px 5px;
-                font-size: 13px;
-            }
-        }
-
-        .particle:nth-child(1) {
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .particle:nth-child(2) {
-            left: 20%;
-            animation-delay: 1s;
-        }
-
-        .particle:nth-child(3) {
-            left: 30%;
-            animation-delay: 2s;
-        }
-
-        .particle:nth-child(4) {
-            left: 40%;
-            animation-delay: 3s;
-        }
-
-        .particle:nth-child(5) {
-            left: 50%;
-            animation-delay: 4s;
-        }
-
-        .particle:nth-child(6) {
-            left: 60%;
-            animation-delay: 5s;
-        }
-
-        .particle:nth-child(7) {
-            left: 70%;
-            animation-delay: 0.5s;
-        }
-
-        .particle:nth-child(8) {
-            left: 80%;
-            animation-delay: 1.5s;
-        }
-
-        .particle:nth-child(9) {
-            left: 90%;
-            animation-delay: 2.5s;
-        }
-
-        .particle:nth-child(10) {
-            left: 95%;
-            animation-delay: 3.5s;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
-    <div class="floating-particles">
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
+    <!-- Minimal Header -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#top" class="brand">Phan Huy Hùng</a>
+
+            <nav class="nav" id="nav-menu" aria-label="Điều hướng chính">
+                <a href="#research" class="nav__link">Nghiên cứu</a>
+                <a href="#projects" class="nav__link">Dự án</a>
+                <a href="#skills" class="nav__link">Kỹ năng</a>
+                <a href="#contact" class="nav__link">Liên hệ</a>
+            </nav>
+
+            <div class="header__actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển đổi giao diện">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+                <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="nav-menu">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="container main">
+        <!-- Hero & Bio -->
+        <section class="hero">
+            <div class="hero__top">
+                <img
+                    src="image/avata.jpg"
+                    alt="Phan Huy Hùng"
+                    class="hero__avatar"
+                    width="72"
+                    height="72"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 72%22%3E%3Crect width=%2272%22 height=%2272%22 rx=%2214%22 fill=%22%23121215%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Inter,sans-serif%22 font-size=%2224%22 font-weight=%22600%22 fill=%22%23EDEDEF%22%3EHH%3C/text%3E%3C/svg%3E';"
+                >
+                <div>
+                    <h1 class="hero__name">Phan Huy Hùng</h1>
+                    <p class="hero__role">AI / Machine Learning &amp; Embedded Systems Developer</p>
+                    <p class="hero__location">
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
+                        <span>Nha Trang, Khánh Hòa, Vietnam</span>
+                    </p>
+                </div>
+            </div>
+
+            <p class="hero__bio">
+                Sinh viên năm cuối ngành Công nghệ Thông tin tại Đại học Nha Trang, tập trung nghiên cứu Trí tuệ nhân tạo (AI/ML), phân tích chuỗi thời gian (Time-Series Analysis) và Giám sát sức khỏe kết cấu (Structural Health Monitoring - SHM), kết hợp nền tảng phát triển hệ thống nhúng IoT.
+            </p>
+
+            <div class="hero__links">
+                <a href="https://github.com/huyhung1205" target="_blank" rel="noopener noreferrer" class="action-pill">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                </a>
+                <button type="button" class="action-pill copy-email-btn" data-email="hunghuy0925@gmail.com">
+                    <i class="far fa-envelope" aria-hidden="true"></i>
+                    <span>hunghuy0925@gmail.com</span>
+                </button>
+                <a href="tel:0344175963" class="action-pill">
+                    <i class="fas fa-phone" aria-hidden="true"></i>
+                    <span>0344175963</span>
+                </a>
+                <a href="https://www.facebook.com/hyhungg" target="_blank" rel="noopener noreferrer" class="action-pill">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    <span>Facebook</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Research & Education -->
+        <section class="section" id="research">
+            <h2 class="section__title">Nghiên cứu &amp; Học vấn</h2>
+
+            <div class="timeline">
+                <article class="timeline__item">
+                    <div class="timeline__meta">
+                        <span class="timeline__badge">Research Team Member · Ongoing</span>
+                    </div>
+                    <h3 class="timeline__heading">Autoencoder-Based Anomaly Detection for Structural Health Monitoring</h3>
+                    <ul class="timeline__list">
+                        <li>Nghiên cứu ứng dụng Deep Learning trong giám sát sức khỏe kết cấu (SHM).</li>
+                        <li>Khảo sát và phát triển kiến trúc 1D Convolutional Autoencoder sử dụng tích chập giãn nở theo thời gian (Dilated Temporal Convolutions - TCN) để học trực tiếp từ dữ liệu chuỗi thời gian thô mà không cần trích xuất đặc trưng thủ công.</li>
+                        <li>Phát hiện bất thường dựa trên sai số tái tạo (reconstruction-based anomaly detection) trên các bộ dữ liệu giám sát kết cấu thực tế như Z24 Bridge.</li>
+                    </ul>
+                </article>
+
+                <article class="timeline__item">
+                    <div class="timeline__meta">
+                        <span class="timeline__date">2023 – 2027</span>
+                        <span class="timeline__gpa">GPA: 3.33 / 4.00</span>
+                    </div>
+                    <h3 class="timeline__heading">Trường Đại học Nha Trang (Nha Trang University)</h3>
+                    <p class="timeline__sub">Cử nhân Công nghệ Thông tin</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Projects: Featured (CV) + Open Source (GitHub API) -->
+        <section class="section" id="projects">
+            <h2 class="section__title">Dự án</h2>
+
+            <!-- Part 1: Featured Projects from CV -->
+            <div class="subsection">
+                <h3 class="subsection__label">Dự án tiêu biểu</h3>
+                <div class="featured-grid">
+                    <article class="featured-card">
+                        <div class="featured-card__head">
+                            <h4 class="featured-card__title">Camera-Based Displacement Tracking and Vibration Compensation</h4>
+                        </div>
+                        <p class="featured-card__desc">
+                            Xây dựng luồng xử lý thị giác máy tính (Computer Vision) theo dõi chuyển vị kết cấu bằng QR markers; xử lý chuỗi thời gian và áp dụng kỹ thuật khử xu hướng (detrending) để bù trừ rung động camera; lưu trữ dữ liệu quan trắc bằng SQLite.
+                        </p>
+                        <div class="tag-row">
+                            <span class="mono-tag">Python</span>
+                            <span class="mono-tag">Computer Vision</span>
+                            <span class="mono-tag">QR Marker Tracking</span>
+                            <span class="mono-tag">SQLite</span>
+                            <span class="mono-tag">NumPy</span>
+                            <span class="mono-tag">SciPy</span>
+                            <span class="mono-tag">Signal Processing</span>
+                        </div>
+                    </article>
+
+                    <article class="featured-card">
+                        <div class="featured-card__head">
+                            <div>
+                                <h4 class="featured-card__title">IoT Automated Fire Extinguisher &amp; Monitoring System</h4>
+                                <span class="featured-card__role">Embedded Systems / IoT Developer</span>
+                            </div>
+                            <a href="https://github.com/huyhung1205/iot-automated-fire-extinguisher" target="_blank" rel="noopener noreferrer" class="featured-card__link">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span>Mã nguồn</span>
+                            </a>
+                        </div>
+                        <p class="featured-card__desc">
+                            Phát triển firmware trên ESP32 thu thập và xử lý dữ liệu cảm biến lửa/môi trường; điều khiển tự động máy bơm nước, còi báo và cơ cấu servo; đồng bộ dữ liệu thời gian thực với ứng dụng giám sát Android qua Firebase Realtime Database.
+                        </p>
+                        <div class="tag-row">
+                            <span class="mono-tag">C/C++</span>
+                            <span class="mono-tag">ESP32</span>
+                            <span class="mono-tag">Arduino</span>
+                            <span class="mono-tag">Android (Java)</span>
+                            <span class="mono-tag">Firebase Realtime Database</span>
+                            <span class="mono-tag">Embedded Systems</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Part 2: Open Source Repositories (GitHub API) -->
+            <div class="subsection">
+                <div class="subsection__head">
+                    <h3 class="subsection__label">Open Source Repositories</h3>
+                    <span class="subsection__status" id="repos-status" aria-live="polite">Đang tải...</span>
+                </div>
+
+                <div class="repo-list" id="repo-list">
+                    <div class="repo-skeleton" aria-hidden="true"></div>
+                    <div class="repo-skeleton" aria-hidden="true"></div>
+                    <div class="repo-skeleton" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="section" id="skills">
+            <h2 class="section__title">Kỹ năng kỹ thuật</h2>
+
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Ngôn ngữ</h3>
+                    <div class="tag-row">
+                        <span class="mono-tag">Python</span>
+                        <span class="mono-tag">C/C++</span>
+                        <span class="mono-tag">JavaScript</span>
+                        <span class="mono-tag">HTML/CSS</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3 class="skill-group__title">AI / Machine Learning</h3>
+                    <div class="tag-row">
+                        <span class="mono-tag">PyTorch</span>
+                        <span class="mono-tag">Deep Learning</span>
+                        <span class="mono-tag">Autoencoders</span>
+                        <span class="mono-tag">Time-Series Anomaly Detection</span>
+                        <span class="mono-tag">Scikit-learn</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Xử lý dữ liệu &amp; Tín hiệu</h3>
+                    <div class="tag-row">
+                        <span class="mono-tag">NumPy</span>
+                        <span class="mono-tag">SciPy</span>
+                        <span class="mono-tag">Pandas</span>
+                        <span class="mono-tag">Matplotlib</span>
+                        <span class="mono-tag">Seaborn</span>
+                        <span class="mono-tag">Signal Processing</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3 class="skill-group__title">Nhúng &amp; Công cụ</h3>
+                    <div class="tag-row">
+                        <span class="mono-tag">ESP32</span>
+                        <span class="mono-tag">Arduino</span>
+                        <span class="mono-tag">SQLite</span>
+                        <span class="mono-tag">Linux (WSL2)</span>
+                        <span class="mono-tag">Git</span>
+                        <span class="mono-tag">GitHub</span>
+                        <span class="mono-tag">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section" id="contact">
+            <h2 class="section__title">Liên hệ</h2>
+
+            <div class="contact-table">
+                <div class="contact-row">
+                    <span class="contact-row__key">Email</span>
+                    <div class="contact-row__val">
+                        <a href="mailto:hunghuy0925@gmail.com">hunghuy0925@gmail.com</a>
+                        <button type="button" class="copy-btn copy-email-btn" data-email="hunghuy0925@gmail.com">
+                            <i class="far fa-copy" aria-hidden="true"></i>
+                            <span>Sao chép</span>
+                        </button>
+                    </div>
+                </div>
+
+                <a href="tel:0344175963" class="contact-row contact-row--link">
+                    <span class="contact-row__key">Điện thoại</span>
+                    <span class="contact-row__val">0344175963</span>
+                </a>
+
+                <a href="https://github.com/huyhung1205" target="_blank" rel="noopener noreferrer" class="contact-row contact-row--link">
+                    <span class="contact-row__key">GitHub</span>
+                    <span class="contact-row__val">github.com/huyhung1205 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                </a>
+
+                <a href="https://www.facebook.com/hyhungg" target="_blank" rel="noopener noreferrer" class="contact-row contact-row--link">
+                    <span class="contact-row__key">Facebook</span>
+                    <span class="contact-row__val">facebook.com/hyhungg <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p class="footer__quote">“Học tập là hành trình không ngừng, chia sẻ là cách để cùng nhau tiến xa hơn.”</p>
+            <div class="footer__bottom">
+                <span>&copy; <span id="current-year"></span> Phan Huy Hùng</span>
+                <span>Nha Trang, Khánh Hòa, Vietnam</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <span id="toast-message">Đã sao chép email</span>
     </div>
 
-    <div class="main-container">
-        <div class="avatar-section">
-            <img class="avatar-image" src="image/avata.jpg" alt="Hy Hùng">
-        </div>
-
-        <h3 class="name-title">Huy Hùng</h3>
-
-        <p class="description-text">Lập trình viên Full-Stack Developer</p>
-
-        <div class="social-buttons-grid">
-            <!-- <a href="tel:+84344175" class="social-button phone-button">
-                <i class="fas fa-phone-alt"></i>
-                <span>Gọi cho tôi</span>
-            </a> -->
-
-            <a href="https://www.facebook.com/hyhungg" class="social-button facebook-button">
-                <i class="fab fa-facebook"></i>
-                <span>Facebook</span>
-            </a>
-
-            <a href="https://zaloapp.com/qr/p/1m2k4bst4uc4t" class="social-button zalo-button">
-                <i class="fas fa-comments"></i>
-                <span>Zalo</span>
-            </a>
-
-            <a href="https://www.tiktok.com/@hyhung_" class="social-button tiktok-button">
-                <i class="fab fa-tiktok"></i>
-                <span>TikTok</span>
-            </a>
-
-            <a href="https://github.com/huyhung1205" class="social-button github-button">
-                <i class="fab fa-github"></i>
-                <span>GitHub</span>
-            </a>
-        </div>
-    </div>
+    <script src="assets/js/main.js"></script>
 </body>
 
 </html>
