@@ -4,7 +4,8 @@
     const GITHUB_USER = 'huyhung1205';
     const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
     const CACHE_KEY = 'hh_github_repos_cache_v2';
-    const CACHE_TTL_MS = 60 * 60 * 1000;
+    const CACHE_TTL_MS = 15 * 60 * 1000;
+    const IGNORED_REPOS = ['huyhung1205', 'huyhung1205.github.io'];
     const THEME_KEY = 'hh_portfolio_theme';
 
     const FALLBACK_REPOS = [
@@ -199,7 +200,7 @@
 
     function normalizeRepos(repos) {
         return repos
-            .filter((repo) => repo && repo.name && repo.name.toLowerCase() !== GITHUB_USER.toLowerCase())
+            .filter((repo) => repo && repo.name && !IGNORED_REPOS.includes(repo.name.toLowerCase()))
             .sort((a, b) => {
                 if (Boolean(a.fork) !== Boolean(b.fork)) {
                     return a.fork ? 1 : -1;
